@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-08-17",
+  "discovery_author": [
+    "Andrei Teodorescu"
+  ],
+  "discovery_info": "Found with Egan's PermutationChains program on a kernel from KernelFinder. Four words were posted, forming two classes. The date is that of the announcement.",
+  "source": "Superpermutators group post",
+  "source_url": "https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0021"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "4666446666-6666466636666-666646646666-666646646666-6666366646666-6666446664",
+  "aliases": [
+    "n7_5905_teodorescu_1.txt",
+    "n7_5905_teodorescu_3.txt"
+  ]
+}

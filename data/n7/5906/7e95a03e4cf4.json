@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2026-12-13",
+  "discovery_author": [
+    "Bryce Henson"
+  ],
+  "discovery_info": "The second rotation repair of the registry word whose SHA-256 begins 256b62f514. Not checked against all earlier 5,906-symbol words, of which Houston and Egan reported a few dozen in 2019.",
+  "source": "brycehenson/superpermutations, reference_data/recombined/n7_5906_registry_11_0.txt",
+  "source_url": "https://github.com/brycehenson/superpermutations",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 2,
+  "egan_kernel": null,
+  "aliases": [
+    "recombined/n7_5906_registry_11_0.txt"
+  ]
+}

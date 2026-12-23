@@ -1,0 +1,105 @@
+# Superpermutation index
+
+A file-based collection of superpermutations with a Python class to read, extend
+and check it. A superpermutation on *n* symbols is a string that contains every
+permutation of those symbols as a contiguous substring.
+
+| Symbols | Length | Entries |
+| ---: | ---: | ---: |
+| 6 | 872 | 1 |
+| 7 | 5,905 | 98 |
+| 7 | 5,906 | 21 |
+| 7 | 5,907 | 1 |
+| 7 | 5,908 | 1 |
+| 7 | 5,913 | 1 |
+
+## Layout
+
+```text
+data/n7/5905/0ace48a5d067.txt    the sequence, one line of digits
+data/n7/5905/0ace48a5d067.json   its metadata
+```
+
+Symbols are zero-based, so seven symbols are written `0` to `6`. One digit per
+symbol limits the format to ten symbols.
+
+## When two sequences are the same
+
+Renaming the symbols or reversing the string does not make a new
+superpermutation. Each entry is stored in canonical form:
+
+1. Rename symbols to `0`, `1`, `2`, ... in order of first appearance.
+2. Do the same to the reversed string.
+3. Keep whichever result sorts first.
+
+The ID is the first 12 hex digits of the SHA-256 of that form, without the
+newline. Equivalent sequences therefore always get the same ID.
+
+## Python
+
+Python 3.11 or later, with no other dependencies. Install with `pip install -e .`.
+
+```python
+from superperm_db import SuperpermDatabase
+
+db = SuperpermDatabase()  # or SuperpermDatabase("path/to/data")
+db.lengths(7)  # [5905, 5906, 5907, 5908, 5913]
+entry = db.shortest(7)[0]
+entry.sequence, entry.metadata.discovery_author
+db.get("0ace48a5d067")  # by ID
+db.find(sequence)  # by content, relabeled or reversed; None if absent
+db.add(sequence, metadata)  # rejects invalid and duplicate sequences
+db.check()  # list of problems, empty when all is well
+```
+
+## Command line
+
+```bash
+superperm-db list -n 7 --length 5905
+superperm-db find word.txt
+superperm-db add word.txt metadata.json
+superperm-db check              # or: check structure | validity | uniqueness
+```
+
+To contribute, run `add` and commit the two new files. Any symbols and either
+direction are accepted.
+
+## Metadata
+
+Every field is required. Use `null` where the table allows it.
+
+| Field | Meaning |
+| --- | --- |
+| `discovery_date` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, or `null` |
+| `discovery_author` | List of names |
+| `discovery_info` | How it was found |
+| `source` | Where this copy came from |
+| `source_url` | Link to the source, or `null` |
+| `other_database_ids` | `oeis` and `superpermutations.com`, each an ID or `null`. Others may be added |
+| `repeated_permutations` | Permutation windows beyond the first occurrence of each. `add` computes it and CI checks it |
+| `egan_kernel` | Documented kernel, or `null`. Digits count rotation blocks per segment and dashes mark cost-four jumps |
+| `aliases` | Earlier file names of equivalent sequences |
+
+A `null` kernel means none is documented. Words made by editing another word
+describe their origin in `discovery_info` instead. No `oeis` IDs are recorded.
+
+## Checks
+
+GitHub Actions runs these on pull requests and on pushes to `main`.
+
+| Job | Checks |
+| --- | --- |
+| structure | Folder and file names, file pairs, file formats, metadata fields |
+| validity | Symbols, length, every permutation present, repeat count |
+| uniqueness | Canonical form, ID, no entry equivalent to another |
+| test, lint | pytest and Ruff |
+
+## Sources
+
+Entries were collected from
+[brycehenson/superpermutations](https://github.com/brycehenson/superpermutations),
+where the aliases refer to paths under `reference_data/`. IDs, credits and dates
+for published words follow the [Superpermutation Almanac](https://superpermutations.com/)
+by Jay Pantone and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+and [Greg Egan's superpermutations page](https://www.gregegan.net/SCIENCE/Superpermutations/Superpermutations.html).
+Listing a word here makes no claim that it was the first of its kind.

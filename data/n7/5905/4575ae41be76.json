@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2026-12-13",
+  "discovery_author": [
+    "Bryce Henson"
+  ],
+  "discovery_info": "Found by a pooled recombination of the 64 earlier classes, allowing one new starting or ending permutation.",
+  "source": "brycehenson/superpermutations, reference_data/endpoints/n7_5905_003.txt",
+  "source_url": "https://github.com/brycehenson/superpermutations",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 1,
+  "egan_kernel": null,
+  "aliases": [
+    "endpoints/n7_5905_003.txt"
+  ]
+}

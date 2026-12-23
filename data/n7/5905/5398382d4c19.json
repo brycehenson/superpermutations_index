@@ -1,0 +1,20 @@
+{
+  "discovery_date": "2026-08-17",
+  "discovery_author": [
+    "Andrei Teodorescu"
+  ],
+  "discovery_info": "The second of the two classes in Teodorescu's four posted words, found with Egan's PermutationChains program. The date is that of the announcement. The Superpermutation Almanac lists this class under a submission by scotthops, received 2026-12-17.",
+  "source": "Superpermutators group post",
+  "source_url": "https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0388"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "4666446666-6666466636666-666646646666-666646646666-6666366646666-6666446664",
+  "aliases": [
+    "n7_5905_discovered.txt",
+    "n7_5905_teodorescu_2.txt",
+    "n7_5905_teodorescu_4.txt"
+  ]
+}

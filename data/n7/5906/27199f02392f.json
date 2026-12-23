@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2019-02-27",
+  "discovery_author": [
+    "Robin Houston",
+    "Greg Egan"
+  ],
+  "discovery_info": "Egan's search program completed Houston's palindromic kernel with 2-cycles, imposing the kernel's twofold symmetry. Announced on 2019-03-02.",
+  "source": "Greg Egan's superpermutations page",
+  "source_url": "https://www.gregegan.net/SCIENCE/Superpermutations/7_5906_nsk666646664466646666_2SYMM_FS.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0014"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "666646664466646666",
+  "aliases": [
+    "n7_5906_robin_houston.txt"
+  ]
+}

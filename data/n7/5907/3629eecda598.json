@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2019-02-01",
+  "discovery_author": [
+    "Bogdan Coanda"
+  ],
+  "discovery_info": "Posted under the name Charlie Vane in a comment on Matt Parker's YouTube video.",
+  "source": "Greg Egan's superpermutations page",
+  "source_url": "https://www.gregegan.net/SCIENCE/Superpermutations/7_5907_CharlieVane.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0013"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "aliases": [
+    "n7_5907_coanda.txt"
+  ]
+}

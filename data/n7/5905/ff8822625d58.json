@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-12-12",
+  "discovery_author": [
+    "Bryce Henson"
+  ],
+  "discovery_info": "Obtained by deleting seven symbols and duplicating another permutation window, one or more times, starting from Teodorescu's words.",
+  "source": "brycehenson/superpermutations, reference_data/recombined/n7_5905_shift_18.txt",
+  "source_url": "https://github.com/brycehenson/superpermutations",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 2,
+  "egan_kernel": null,
+  "aliases": [
+    "recombined/n7_5905_shift_18.txt",
+    "submissions/n7/n7_5905_shift_18.txt"
+  ]
+}

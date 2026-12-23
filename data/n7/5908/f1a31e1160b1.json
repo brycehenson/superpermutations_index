@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2018-10-19",
+  "discovery_author": [
+    "Greg Egan"
+  ],
+  "discovery_info": "Egan's adaptation of Aaron Williams's Hamiltonian-cycle construction, of length n! + (n-1)! + (n-2)! + (n-3)! + n - 3.",
+  "source": "Greg Egan's superpermutations page",
+  "source_url": "https://www.gregegan.net/SCIENCE/Superpermutations/7_5908.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0010"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "aliases": [
+    "n7_5908_egan.txt"
+  ]
+}

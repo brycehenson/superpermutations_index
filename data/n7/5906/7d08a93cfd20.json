@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2026-12-12",
+  "discovery_author": [
+    "Bryce Henson"
+  ],
+  "discovery_info": "Found by completing a palindromic kernel with 2-cycles, using this repository's component search. Search settings: cpu:paired=1:seed=19. Not checked against all earlier 5,906-symbol words, of which Houston and Egan reported a few dozen in 2019.",
+  "source": "brycehenson/superpermutations, reference_data/n7_5906_components.txt",
+  "source_url": "https://github.com/brycehenson/superpermutations",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "666646664466646666",
+  "aliases": [
+    "n7_5906_components.txt"
+  ]
+}

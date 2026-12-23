@@ -1,0 +1,18 @@
+{
+  "discovery_date": "2026-12-05",
+  "discovery_author": [
+    "Michael Audric"
+  ],
+  "discovery_info": "Submitted to the Superpermutation Almanac, which gives no method. Two seven-symbol substrings are relocated relative to W-0021. The date is that of receipt.",
+  "source": "Superpermutation Almanac",
+  "source_url": "https://superpermutations.com/w/W-0276",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0276"
+  },
+  "repeated_permutations": 2,
+  "egan_kernel": null,
+  "aliases": [
+    "skeletons/n7_5905_000.txt"
+  ]
+}

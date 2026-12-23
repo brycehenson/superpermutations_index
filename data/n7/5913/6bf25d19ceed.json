@@ -1,0 +1,19 @@
+{
+  "discovery_date": "1993",
+  "discovery_author": [
+    "Daniel A. Ashlock",
+    "Jenett Tillotson"
+  ],
+  "discovery_info": "The standard recursive construction, of length 1! + 2! + ... + n!. Author and date follow the Superpermutation Almanac.",
+  "source": "Superpermutation Almanac",
+  "source_url": "https://superpermutations.com/w/W-0006",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0006"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "aliases": [
+    "best_results_n7.txt"
+  ]
+}
