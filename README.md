@@ -103,3 +103,17 @@ for published words follow the [Superpermutation Almanac](https://superpermutati
 by Jay Pantone and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 and [Greg Egan's superpermutations page](https://www.gregegan.net/SCIENCE/Superpermutations/Superpermutations.html).
 Listing a word here makes no claim that it was the first of its kind.
+
+## Licence
+
+Copyright (C) 2026 Bryce Henson.
+
+- **Data**, meaning everything in `data/`: [CC BY-SA 4.0](LICENSE-DATA). Give
+  credit, and share adapted versions under the same or a compatible licence.
+- **Everything else**, including the code: [GPL-3.0-or-later](LICENSE). Keep the
+  notices, and provide the source under the GPL when you distribute it.
+
+The data licence covers the contributions made here. Published words remain
+credited to the finders named in `discovery_author`, and material from the
+Superpermutation Almanac remains under CC BY 4.0. Please keep those credits.
+See [CITATION.cff](CITATION.cff) to cite the index.
