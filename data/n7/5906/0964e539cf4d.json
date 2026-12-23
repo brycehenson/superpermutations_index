@@ -1,9 +1,10 @@
 {
-  "discovery_date": "2026-12-12",
+  "discovery_date": "2026-07-29",
   "discovery_author": [
+    "Tomaz Kristan",
     "Bryce Henson"
   ],
-  "discovery_info": "The first of two successive rotation repairs of the Houston-Egan word. Not checked against all earlier 5,906-symbol words, of which Houston and Egan reported a few dozen in 2019.",
+  "discovery_info": "First published by Tomaz Kristan, added to superpermutators/superperm by Robin Houston on 2026-07-29: https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906_revisit_Kristan.txt . Found again by Bryce Henson on 2026-12-12: the first of two successive rotation repairs of the Houston-Egan word.",
   "source": "brycehenson/superpermutations, reference_data/recombined/n7_5906_he_shift_1.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {

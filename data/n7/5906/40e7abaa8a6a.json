@@ -1,9 +1,10 @@
 {
-  "discovery_date": "2026-12-12",
+  "discovery_date": "2019-03-03",
   "discovery_author": [
+    "Greg Egan",
     "Bryce Henson"
   ],
-  "discovery_info": "Obtained by recombining n7_5906_mix56 with its 4/5 symbol swap. Not checked against all earlier 5,906-symbol words, of which Houston and Egan reported a few dozen in 2019.",
+  "discovery_info": "First published by Greg Egan on 2019-03-03, one of 83 words Egan found from seven palindromic kernels: https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906/7_5906_nsk666646664466646666_2SYMM_FS.txt . Found again by Bryce Henson on 2026-12-12: by recombining n7_5906_mix56 with its 4/5 symbol swap.",
   "source": "brycehenson/superpermutations, reference_data/recombined/n7_5906_pool.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {

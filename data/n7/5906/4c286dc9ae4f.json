@@ -1,9 +1,10 @@
 {
-  "discovery_date": "2026-12-12",
+  "discovery_date": "2019-03-06",
   "discovery_author": [
+    "Greg Egan",
     "Bryce Henson"
   ],
-  "discovery_info": "Found by completing a palindromic kernel with 2-cycles, using this repository's component search. Search settings: cpu:paired=1:seed=29. Not checked against all earlier 5,906-symbol words, of which Houston and Egan reported a few dozen in 2019.",
+  "discovery_info": "First published by Greg Egan on 2019-03-06, one of 83 words Egan found from seven palindromic kernels: https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906/7_5906_nsk666646664466646666_2SYMM_FS.txt . Found again by Bryce Henson on 2026-12-12: by completing a palindromic kernel with 2-cycles, using this repository's component search. Search settings: cpu:paired=1:seed=29.",
   "source": "brycehenson/superpermutations, reference_data/registries/superpermutations.csv",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {
