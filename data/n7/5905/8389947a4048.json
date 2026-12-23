@@ -1,9 +1,10 @@
 {
   "discovery_date": "2026-12-12",
   "discovery_author": [
-    "Bryce Henson"
+    "Bryce Henson",
+    "scotthops"
   ],
-  "discovery_info": "Obtained by deleting seven symbols and duplicating another permutation window, one or more times, starting from Teodorescu's words. The Superpermutation Almanac lists this class under a submission by scotthops, received 2026-12-17.",
+  "discovery_info": "Obtained by deleting seven symbols and duplicating another permutation window, one or more times, starting from Teodorescu's words. The date is that of Bryce Henson's copy. scotthops submitted an equivalent word to the Superpermutation Almanac, received 2026-12-17, and is credited as an independent finder. Superpermutation Almanac entry: https://superpermutations.com/w/W-0389",
   "source": "brycehenson/superpermutations, reference_data/recombined/n7_5905_shift_07.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {

@@ -7,10 +7,12 @@ permutation of those symbols as a contiguous substring.
 | Symbols | Length | Entries |
 | ---: | ---: | ---: |
 | 6 | 872 | 1 |
+| 6 | 873 | 1 |
 | 7 | 5,905 | 98 |
 | 7 | 5,906 | 21 |
 | 7 | 5,907 | 1 |
 | 7 | 5,908 | 1 |
+| 7 | 5,912 | 1 |
 | 7 | 5,913 | 1 |
 
 ## Layout
@@ -43,7 +45,7 @@ Python 3.11 or later, with no other dependencies. Install with `pip install -e .
 from superperm_db import SuperpermDatabase
 
 db = SuperpermDatabase()  # or SuperpermDatabase("path/to/data")
-db.lengths(7)  # [5905, 5906, 5907, 5908, 5913]
+db.lengths(7)  # [5905, 5906, 5907, 5908, 5912, 5913]
 entry = db.shortest(7)[0]
 entry.sequence, entry.metadata.discovery_author
 db.get("0ace48a5d067")  # by ID
@@ -71,7 +73,7 @@ Every field is required. Use `null` where the table allows it.
 | Field | Meaning |
 | --- | --- |
 | `discovery_date` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, or `null` |
-| `discovery_author` | List of names |
+| `discovery_author` | List of names, including independent finders |
 | `discovery_info` | How it was found |
 | `source` | Where this copy came from |
 | `source_url` | Link to the source, or `null` |
@@ -102,6 +104,8 @@ where the aliases refer to paths under `reference_data/`. IDs, credits and dates
 for published words follow the [Superpermutation Almanac](https://superpermutations.com/)
 by Jay Pantone and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 and [Greg Egan's superpermutations page](https://www.gregegan.net/SCIENCE/Superpermutations/Superpermutations.html).
+Every word the Almanac listed for six and seven symbols on 2026-12-23 is included and
+links to its Almanac page.
 Listing a word here makes no claim that it was the first of its kind.
 
 ## Licence

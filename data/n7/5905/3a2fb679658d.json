@@ -3,7 +3,7 @@
   "discovery_author": [
     "Bryce Henson"
   ],
-  "discovery_info": "Obtained by deleting seven symbols and duplicating another permutation window, one or more times, starting from Teodorescu's words.",
+  "discovery_info": "Obtained by deleting seven symbols and duplicating another permutation window, one or more times, starting from Teodorescu's words. Superpermutation Almanac entry: https://superpermutations.com/w/W-0360",
   "source": "brycehenson/superpermutations, reference_data/recombined/n7_5905_shift_03.txt",
   "source_url": "https://superpermutations.com/w/W-0360",
   "other_database_ids": {

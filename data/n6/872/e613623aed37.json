@@ -3,7 +3,7 @@
   "discovery_author": [
     "Robin Houston"
   ],
-  "discovery_info": "Found by running the LKH travelling-salesman solver on the overlap graph. It was the first superpermutation shorter than 1! + 2! + ... + n!.",
+  "discovery_info": "Found by running the LKH travelling-salesman solver on the overlap graph. It was the first superpermutation shorter than 1! + 2! + ... + n!. Superpermutation Almanac entry: https://superpermutations.com/w/W-0008",
   "source": "Houston, Tackling the Minimal Superpermutation Problem, arXiv:1408.5108",
   "source_url": "https://arxiv.org/abs/1408.5108",
   "other_database_ids": {

@@ -1,0 +1,16 @@
+{
+  "discovery_date": "2014-08-22",
+  "discovery_author": [
+    "Robin Houston"
+  ],
+  "discovery_info": "The recursive step applied to Houston's 872-symbol word on six symbols, giving a word one shorter than 1! + 2! + ... + n!. Announced on Nathaniel Johnston's blog. Superpermutation Almanac entry: https://superpermutations.com/w/W-0009",
+  "source": "Superpermutation Almanac",
+  "source_url": "https://superpermutations.com/w/W-0009",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": "W-0009"
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "aliases": []
+}
