@@ -12,7 +12,7 @@
   },
   "repeated_permutations": 0,
   "egan_kernel": "5555",
-  "egan_kernel_note": null,
+  "egan_kernel_note": "Palindromic kernel.",
   "aliases": [
     "n6_872_houston.txt"
   ]

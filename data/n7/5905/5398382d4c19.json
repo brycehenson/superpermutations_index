@@ -12,7 +12,7 @@
   },
   "repeated_permutations": 0,
   "egan_kernel": "4666446666-6666466636666-666646646666-666646646666-6666366646666-6666446664",
-  "egan_kernel_note": null,
+  "egan_kernel_note": "Palindromic kernel.",
   "aliases": [
     "n7_5905_discovered.txt",
     "n7_5905_teodorescu_2.txt",

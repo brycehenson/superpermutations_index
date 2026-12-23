@@ -9,12 +9,12 @@ MAX_COST = 4
 
 
 class Kernel(NamedTuple):
-    """A derived kernel, or the reason there is none. Exactly one is None."""
+    """A derived kernel with a note, or None with the reason there is no kernel."""
 
     text: str | None
     """One digit per segment, counting its rotation blocks. Dashes are cost-four jumps."""
-    note: str | None
-    """Why the route cannot be written as a kernel."""
+    note: str
+    """Whether the kernel is palindromic, or why the route has none."""
 
 
 @dataclass
@@ -91,7 +91,7 @@ def derive_kernel(sequence: str) -> Kernel:
 
     Example:
         >>> derive_kernel("012010210")
-        Kernel(text='2', note=None)
+        Kernel(text='2', note='Palindromic kernel.')
         >>> derive_kernel("01201021020").note
         'Not expressible as an Egan kernel: it repeats 1 permutation, but a kernel ...
     """
@@ -128,4 +128,6 @@ def derive_kernel(sequence: str) -> Kernel:
             reasons.append(f"it has a segment of more than {n - 1} rotation blocks")
     if reasons:
         return Kernel(None, f"Not expressible as an Egan kernel: {'; '.join(reasons)}.")
-    return Kernel(text + str(blocks), None)
+    text += str(blocks)
+    palindromic = text == text[::-1]
+    return Kernel(text, "Palindromic kernel." if palindromic else "Kernel is not palindromic.")

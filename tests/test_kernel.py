@@ -17,6 +17,11 @@ def append(word: str, n: int, cost: int) -> str:
     return word + word[-n:][:cost][::-1]
 
 
+def note(kernel: str) -> str:
+    """Return the note expected for a kernel."""
+    return "Palindromic kernel." if kernel == kernel[::-1] else "Kernel is not palindromic."
+
+
 def expand(kernel: str, n: int, detours: tuple[int, ...] = ()) -> str:
     """Write out a kernel, replacing the numbered rotations by 2-cycle detours."""
     word = "0123456789"[:n]
@@ -52,7 +57,7 @@ def expand(kernel: str, n: int, detours: tuple[int, ...] = ()) -> str:
 )
 def test_round_trip(kernel: str, n: int) -> None:
     """A written-out kernel is read back."""
-    assert derive_kernel(expand(kernel, n)) == (kernel, None)
+    assert derive_kernel(expand(kernel, n)) == (kernel, note(kernel))
 
 
 def test_detours_and_reversal() -> None:
@@ -60,8 +65,8 @@ def test_detours_and_reversal() -> None:
     word = expand("64", 7, (2, 9))
     # A detour swaps one rotation for five blocks of six rotations and six cost-two jumps.
     assert len(word) == len(expand("64", 7)) + 2 * (5 * 6 + 6 * 2 - 1)
-    assert derive_kernel(word) == ("64", None)
-    assert derive_kernel(word[::-1]) == ("46", None)
+    assert derive_kernel(word) == ("64", "Kernel is not palindromic.")
+    assert derive_kernel(word[::-1]) == ("46", "Kernel is not palindromic.")
 
 
 @pytest.mark.parametrize(
@@ -86,9 +91,11 @@ def test_stored_kernels_rebuild_their_routes() -> None:
     """Every entry has a kernel or a note, and all kernels expand and read back."""
     for entry in SuperpermDatabase():
         meta = entry.metadata
-        assert (meta.egan_kernel is None) != (meta.egan_kernel_note is None)
         assert derive_kernel(entry.sequence) == (meta.egan_kernel, meta.egan_kernel_note)
-        if meta.egan_kernel:
+        if meta.egan_kernel is None:
+            assert meta.egan_kernel_note.startswith("Not expressible")
+        else:
+            assert meta.egan_kernel_note == note(meta.egan_kernel)
             route = expand(meta.egan_kernel, entry.n)
             assert derive_kernel(route).text == meta.egan_kernel
             if entry.length == 5912:  # No 2-cycles, so the kernel is the whole word.
@@ -113,7 +120,10 @@ def test_check_and_add_use_the_derived_kernel(tmp_path: Path, name: str, value: 
     )
     db = SuperpermDatabase(tmp_path)
     entry = db.add("012010210", replace(meta, **{name: value}))
-    assert (entry.metadata.egan_kernel, entry.metadata.egan_kernel_note) == ("2", None)
+    assert (entry.metadata.egan_kernel, entry.metadata.egan_kernel_note) == (
+        "2",
+        "Palindromic kernel.",
+    )
     assert db.check() == []
     path = entry.path.with_suffix(".json")
     path.write_text(json.dumps(json.loads(path.read_text()) | {name: value}))

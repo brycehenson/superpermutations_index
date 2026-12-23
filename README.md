@@ -50,7 +50,7 @@ entry = db.shortest(7)[0]
 entry.sequence, entry.metadata.discovery_author
 db.get("0ace48a5d067")  # by ID
 db.find(sequence)  # by content, relabeled or reversed; None if absent
-derive_kernel(sequence)  # Kernel(text, note), one of which is None
+derive_kernel(sequence)  # Kernel(text, note), where text is None if there is no kernel
 db.add(sequence, metadata)  # rejects invalid and duplicate sequences
 db.check()  # list of problems, empty when all is well
 ```
@@ -82,7 +82,7 @@ Every field is required. Use `null` where the table allows it.
 | `other_database_ids` | `oeis` and `superpermutations.com`, each an ID or `null`. Others may be added |
 | `repeated_permutations` | Permutation windows beyond the first occurrence of each. `add` computes it and CI checks it |
 | `egan_kernel` | Kernel derived from the sequence, or `null` if the route has none. `add` computes it and CI checks it |
-| `egan_kernel_note` | Why the route cannot be expressed as a kernel, or `null` if it can. `add` computes it and CI checks it |
+| `egan_kernel_note` | Whether the kernel is palindromic, or why the route cannot be expressed as one. `add` computes it and CI checks it |
 | `aliases` | Earlier file names of equivalent sequences |
 
 No `oeis` IDs are recorded.
@@ -100,7 +100,11 @@ The full sequence is the kernel with 2-cycles attached. Each replaces one rotati
 step by a cost-two detour through *n* − 2 more blocks. `derive_kernel` collapses
 those detours and reads off what remains, in the direction of the stored sequence.
 
-Some routes cannot be written this way, and `egan_kernel_note` says why:
+`egan_kernel_note` says whether the kernel is palindromic, meaning that its
+notation reads the same backwards, dashes included. This does not by itself make
+the whole sequence symmetric.
+
+Some routes cannot be written this way, and the note says why:
 
 - They repeat a permutation, but a kernel with 2-cycles visits each one once.
 - They have a jump of cost five or more.

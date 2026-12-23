@@ -45,7 +45,7 @@ class Metadata:  # pylint: disable=too-many-instance-attributes
     egan_kernel: str | None
     """Kernel, with digits for segments and dashes for cost four. See derive_kernel."""
     egan_kernel_note: str | None
-    """Why there is no kernel, or None if there is one."""
+    """Whether the kernel is palindromic, or why there is none."""
     aliases: list[str] = field(default_factory=list)
     """Earlier names and file names of equivalent sequences."""
 
