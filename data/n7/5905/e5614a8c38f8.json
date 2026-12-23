@@ -12,6 +12,7 @@
   },
   "repeated_permutations": 1,
   "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it repeats 1 permutation, but a kernel with 2-cycles visits each permutation once; it has 2 jumps of cost 3 that move the first 3 symbols to the end in the order 312, but the notation always means 321.",
   "aliases": [
     "junctions/n7_5905_016.txt"
   ]

@@ -11,7 +11,8 @@
     "superpermutations.com": "W-0013"
   },
   "repeated_permutations": 0,
-  "egan_kernel": null,
+  "egan_kernel": "66666-66666-66666-66666",
+  "egan_kernel_note": null,
   "aliases": [
     "n7_5907_coanda.txt"
   ]

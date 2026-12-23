@@ -13,6 +13,7 @@
   },
   "repeated_permutations": 0,
   "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it has a jump of cost 6, but the notation stops at cost 4.",
   "aliases": [
     "best_results_n7.txt"
   ]

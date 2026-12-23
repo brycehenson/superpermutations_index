@@ -7,7 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from superperm_db import Metadata, SuperpermDatabase, canonical_form, entry_id, relabel
+from superperm_db import (
+    Metadata,
+    SuperpermDatabase,
+    canonical_form,
+    derive_kernel,
+    entry_id,
+    relabel,
+)
 from superperm_db.cli import main
 
 WORD = "012010210"  # The shortest superpermutation on three symbols, a palindrome.
@@ -21,7 +28,14 @@ META = Metadata(
     other_database_ids={"oeis": None, "superpermutations.com": None},
     repeated_permutations=0,
     egan_kernel=None,
+    egan_kernel_note=None,
 )
+
+
+def with_kernel(sequence: str) -> Metadata:
+    """Return the test metadata with the kernel fields of a sequence."""
+    kernel = derive_kernel(sequence)
+    return replace(META, egan_kernel=kernel.text, egan_kernel_note=kernel.note)
 
 
 @pytest.fixture(name="db")
@@ -38,7 +52,7 @@ def place(db: SuperpermDatabase, sequence: str, name: str, folder: str = "") -> 
     path = db.root / (folder or f"n3/{len(sequence)}") / f"{name}.txt"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(sequence + "\n")
-    path.with_suffix(".json").write_text(META.to_json())
+    path.with_suffix(".json").write_text(with_kernel(sequence).to_json())
     return path
 
 
@@ -65,7 +79,7 @@ def test_reading(db: SuperpermDatabase) -> None:
     assert [e.sequence for e in db.shortest(3)] == [WORD]
     assert db.shortest(4) == []
     entry = db.get(entry_id(LOPSIDED))
-    assert entry.length == 10 and entry.metadata == META
+    assert entry.length == 10 and entry.metadata == with_kernel(LOPSIDED)
     assert db.find("3213231232"[::-1]) == entry
     assert "010" not in db
     with pytest.raises(KeyError):
@@ -188,6 +202,7 @@ def test_sequence_file_format(db: SuperpermDatabase, text: str) -> None:
         ("other_database_ids", {"oeis": "180632", "superpermutations.com": None}),
         ("repeated_permutations", True),
         ("egan_kernel", "666--4"),
+        ("egan_kernel_note", ""),
         ("aliases", [1]),
         ("surprise", 1),
     ],

@@ -15,6 +15,7 @@ from superperm_db.core import (
     entry_id,
     relabel,
 )
+from superperm_db.kernel import derive_kernel
 from superperm_db.metadata import Metadata
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / "data"
@@ -136,8 +137,8 @@ class SuperpermDatabase:
     def add(self, sequence: str, metadata: Metadata) -> Entry:
         """Store the canonical form of a new superpermutation.
 
-        The number of repeated permutations is computed, replacing any value
-        in the metadata.
+        The repeated permutations, the kernel and the kernel note are computed,
+        replacing any values in the metadata.
 
         Raises:
             ValueError: If the sequence is not a superpermutation, an equivalent
@@ -150,7 +151,13 @@ class SuperpermDatabase:
         windows = count_windows(form, n)
         if windows.missing:
             raise ValueError(f"not a superpermutation: {windows.missing} permutations missing")
-        metadata = replace(metadata, repeated_permutations=windows.repeated)
+        kernel = derive_kernel(form)
+        metadata = replace(
+            metadata,
+            repeated_permutations=windows.repeated,
+            egan_kernel=kernel.text,
+            egan_kernel_note=kernel.note,
+        )
         if problems := metadata.problems():
             raise ValueError("; ".join(problems))
         path = self._path(form)
@@ -181,7 +188,7 @@ class SuperpermDatabase:
         return problems
 
     def check_validity(self) -> list[Problem]:
-        """Check symbols, lengths, coverage and the stored repeat counts."""
+        """Check symbols, lengths, coverage and the stored repeat counts and kernels."""
         problems = []
         for n, length, path in self._sequence_paths():
             try:
@@ -201,16 +208,30 @@ class SuperpermDatabase:
                 problems.append(self._problem(path, f"misses {windows.missing} permutations"))
             sidecar = path.with_suffix(".json")
             try:
-                stated = _read_metadata(sidecar).repeated_permutations
+                stated = _read_metadata(sidecar)
             except (OSError, ValueError) as error:
                 problems.append(self._problem(sidecar, str(error)))
                 continue
-            if stated != windows.repeated:
+            if stated.repeated_permutations != windows.repeated:
                 problems.append(
                     self._problem(
                         sidecar,
-                        f"says {stated} repeated permutations, but there are {windows.repeated}",
+                        f"says {stated.repeated_permutations} repeated permutations, "
+                        f"but there are {windows.repeated}",
                     )
+                )
+            kernel = derive_kernel(sequence)
+            if stated.egan_kernel != kernel.text:
+                problems.append(
+                    self._problem(
+                        sidecar,
+                        f"has egan_kernel {stated.egan_kernel}, "
+                        f"but the sequence gives {kernel.text}",
+                    )
+                )
+            if stated.egan_kernel_note != kernel.note:
+                problems.append(
+                    self._problem(sidecar, f"should have the egan_kernel_note {kernel.note!r}")
                 )
         return problems
 

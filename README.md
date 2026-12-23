@@ -42,7 +42,7 @@ newline. Equivalent sequences therefore always get the same ID.
 Python 3.11 or later, with no other dependencies. Install with `pip install -e .`.
 
 ```python
-from superperm_db import SuperpermDatabase
+from superperm_db import SuperpermDatabase, derive_kernel
 
 db = SuperpermDatabase()  # or SuperpermDatabase("path/to/data")
 db.lengths(7)  # [5905, 5906, 5907, 5908, 5912, 5913]
@@ -50,6 +50,7 @@ entry = db.shortest(7)[0]
 entry.sequence, entry.metadata.discovery_author
 db.get("0ace48a5d067")  # by ID
 db.find(sequence)  # by content, relabeled or reversed; None if absent
+derive_kernel(sequence)  # Kernel(text, note), one of which is None
 db.add(sequence, metadata)  # rejects invalid and duplicate sequences
 db.check()  # list of problems, empty when all is well
 ```
@@ -59,6 +60,7 @@ db.check()  # list of problems, empty when all is well
 ```bash
 superperm-db list -n 7 --length 5905
 superperm-db find word.txt
+superperm-db kernel word.txt        # derive the Egan kernel, or say why there is none
 superperm-db add word.txt metadata.json
 superperm-db check              # or: check structure | validity | uniqueness
 ```
@@ -79,11 +81,35 @@ Every field is required. Use `null` where the table allows it.
 | `source_url` | Link to the source, or `null` |
 | `other_database_ids` | `oeis` and `superpermutations.com`, each an ID or `null`. Others may be added |
 | `repeated_permutations` | Permutation windows beyond the first occurrence of each. `add` computes it and CI checks it |
-| `egan_kernel` | Documented kernel, or `null`. Digits count rotation blocks per segment and dashes mark cost-four jumps |
+| `egan_kernel` | Kernel derived from the sequence, or `null` if the route has none. `add` computes it and CI checks it |
+| `egan_kernel_note` | Why the route cannot be expressed as a kernel, or `null` if it can. `add` computes it and CI checks it |
 | `aliases` | Earlier file names of equivalent sequences |
 
-A `null` kernel means none is documented. Words made by editing another word
-describe their origin in `discovery_info` instead. No `oeis` IDs are recorded.
+No `oeis` IDs are recorded.
+
+### Egan kernels
+
+A rotation block is the *n* cyclic shifts of one permutation. A kernel is a route
+through whole blocks, written in Greg Egan's notation:
+
+- Each digit, from 1 to *n* − 1, counts the blocks in a segment joined by cost-two jumps.
+- Adjacent digits are joined by a cost-three jump, and a dash is a cost-four jump.
+- A jump of cost *k* moves the first *k* symbols to the end in reverse order.
+
+The full sequence is the kernel with 2-cycles attached. Each replaces one rotation
+step by a cost-two detour through *n* − 2 more blocks. `derive_kernel` collapses
+those detours and reads off what remains, in the direction of the stored sequence.
+
+Some routes cannot be written this way, and `egan_kernel_note` says why:
+
+- They repeat a permutation, but a kernel with 2-cycles visits each one once.
+- They have a jump of cost five or more.
+- They have a different jump of the same cost. After `1234567`, a kernel's
+  cost-three jump always gives `4567321`, but some words here go to `4567312`.
+
+A derived kernel need not be the one used in the discovery. For the 5,908 word it
+is the single segment `5`, and the 5,912 word has no 2-cycles, so its kernel is
+the whole route.
 
 ## Checks
 
@@ -92,7 +118,7 @@ GitHub Actions runs these on pull requests and on pushes to `main`.
 | Job | Checks |
 | --- | --- |
 | structure | Folder and file names, file pairs, file formats, metadata fields |
-| validity | Symbols, length, every permutation present, repeat count |
+| validity | Symbols, length, every permutation present, repeat count, kernel |
 | uniqueness | Canonical form, ID, no entry equivalent to another |
 | test, lint | pytest and Ruff |
 

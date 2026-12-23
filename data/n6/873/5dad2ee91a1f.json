@@ -13,5 +13,6 @@
   },
   "repeated_permutations": 0,
   "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it has a jump of cost 5, but the notation stops at cost 4.",
   "aliases": []
 }

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from superperm_db.database import DEFAULT_ROOT, Entry, SuperpermDatabase
+from superperm_db.kernel import derive_kernel
 from superperm_db.metadata import Metadata
 
 CHECKS = {
@@ -42,6 +43,8 @@ def _parser() -> argparse.ArgumentParser:
     listing.add_argument("--length", type=int)
     find = commands.add_parser("find", help="look up a sequence, relabeled or reversed")
     find.add_argument("file", type=Path, help="file holding only the sequence")
+    kernel = commands.add_parser("kernel", help="derive the Egan kernel of a sequence")
+    kernel.add_argument("file", type=Path, help="file holding only the sequence")
     add = commands.add_parser("add", help="add a sequence")
     add.add_argument("file", type=Path, help="file holding only the sequence")
     add.add_argument("metadata", type=Path, help="JSON file with every metadata field")
@@ -64,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(_describe(entry))
             return 0
         sequence = args.file.read_text(encoding="utf-8").strip()
+        if args.command == "kernel":
+            kernel = derive_kernel(sequence)
+            print(kernel.text or kernel.note)
+            return 0 if kernel.text else 1
         if args.command == "find":
             found = db.find(sequence)
             print(_describe(found) if found else "not found")

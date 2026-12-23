@@ -12,6 +12,7 @@
   },
   "repeated_permutations": 2,
   "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it repeats 2 permutations, but a kernel with 2-cycles visits each permutation once.",
   "aliases": [
     "endpoints/n7_5905_001.txt"
   ]

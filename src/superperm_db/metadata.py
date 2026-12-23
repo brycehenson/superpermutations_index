@@ -43,7 +43,9 @@ class Metadata:  # pylint: disable=too-many-instance-attributes
     repeated_permutations: int
     """Permutation windows beyond the first occurrence of each permutation."""
     egan_kernel: str | None
-    """Documented kernel, with digits for segments and dashes for cost four."""
+    """Kernel, with digits for segments and dashes for cost four. See derive_kernel."""
+    egan_kernel_note: str | None
+    """Why there is no kernel, or None if there is one."""
     aliases: list[str] = field(default_factory=list)
     """Earlier names and file names of equivalent sequences."""
 
@@ -113,6 +115,10 @@ class Metadata:  # pylint: disable=too-many-instance-attributes
                 isinstance(self.egan_kernel, str) and KERNEL.fullmatch(self.egan_kernel) is not None
             ),
             "egan_kernel must be null or digits separated by single dashes",
+        )
+        require(
+            self.egan_kernel_note is None or text(self.egan_kernel_note),
+            "egan_kernel_note must be null or non-empty text",
         )
         require(texts(self.aliases), "aliases must be a list of names")
         return found + self._id_problems()

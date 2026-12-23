@@ -11,7 +11,8 @@
     "superpermutations.com": "W-0008"
   },
   "repeated_permutations": 0,
-  "egan_kernel": null,
+  "egan_kernel": "5555",
+  "egan_kernel_note": null,
   "aliases": [
     "n6_872_houston.txt"
   ]
