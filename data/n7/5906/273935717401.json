@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-07-30",
+  "discovery_author": [
+    "abalint"
+  ],
+  "discovery_info": "Derived from published words by a rewrite at the ends of the word that trades a jump of cost three for one more run of rotations. The date is that of the commit: https://github.com/superpermutators/superperm/commit/5f11a15",
+  "source": "superpermutators/superperm, superpermutations/7/7_5906_derived_0dad091b8ac4.txt",
+  "source_url": "https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906_derived_0dad091b8ac4.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "6664666466466646665",
+  "egan_kernel_note": "Kernel is not palindromic.",
+  "aliases": [
+    "7_5906_derived_0dad091b8ac4.txt"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "discovery_date": "2026-07-31",
+  "discovery_date": "2026-07-30",
   "discovery_author": [
     "Tomaz Kristan",
     "Bryce Henson"
   ],
-  "discovery_info": "First published by Tomaz Kristan as V0005. The date is when abalint/superPermutationResearch archived it, so it may have appeared earlier: https://aquestioncame.neocities.org/x.html . Found again by Bryce Henson on 2026-12-12: the second of two successive rotation repairs of the Houston-Egan word.",
+  "discovery_info": "First published by Tomaz Kristan on 2026-07-30, as V0005 in a post to the Superpermutators group: https://groups.google.com/g/superpermutators/c/fE1bh4hkDYg . Found again by Bryce Henson on 2026-12-12: the second of two successive rotation repairs of the Houston-Egan word.",
   "source": "brycehenson/superpermutations, reference_data/recombined/n7_5906_he_shift_2.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {

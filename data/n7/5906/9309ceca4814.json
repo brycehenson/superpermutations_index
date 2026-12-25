@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-07-30",
+  "discovery_author": [
+    "abalint"
+  ],
+  "discovery_info": "Derived from published words by repeatedly swapping four 2-cycles for four others while keeping every jump of cost three. The date is that of the commit: https://github.com/superpermutators/superperm/commit/235a074",
+  "source": "superpermutators/superperm, superpermutations/7/7_5906_derived_aea48ef05d9e.txt",
+  "source_url": "https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906_derived_aea48ef05d9e.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "666466646646664666",
+  "egan_kernel_note": "Palindromic kernel.",
+  "aliases": [
+    "7_5906_derived_aea48ef05d9e.txt"
+  ]
+}

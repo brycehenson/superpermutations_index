@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-07-31",
+  "discovery_author": [
+    "abalint"
+  ],
+  "discovery_info": "Derived from published words by three rewrite rules extracted from two words found by Tomaz Kristan. The date is that of the commit: https://github.com/superpermutators/superperm/commit/77dc0d1",
+  "source": "superpermutators/superperm, superpermutations/7/7_5906_derived_898b4be7f5f5.txt",
+  "source_url": "https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906_derived_898b4be7f5f5.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it has 2 jumps of cost 3 that move the first 3 symbols to the end in the order 312, but the notation always means 321.",
+  "aliases": [
+    "7_5906_derived_898b4be7f5f5.txt"
+  ]
+}

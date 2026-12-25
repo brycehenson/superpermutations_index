@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-07-30",
+  "discovery_author": [
+    "Tomaz Kristan"
+  ],
+  "discovery_info": "Posted by Kristan to the Superpermutators group, and published at https://aquestioncame.neocities.org/y.html . The date is that of the post.",
+  "source": "Superpermutators group post, attachment THOM5906.V0004.OUT",
+  "source_url": "https://groups.google.com/g/superpermutators/c/fE1bh4hkDYg",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it has 2 jumps of cost 3 that move the first 3 symbols to the end in the order 312, but the notation always means 321.",
+  "aliases": [
+    "THOM5906.V0004.OUT"
+  ]
+}

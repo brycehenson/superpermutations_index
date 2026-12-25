@@ -3,12 +3,12 @@
   "discovery_author": [
     "Bryce Henson"
   ],
-  "discovery_info": "Found by a pooled recombination of the 64 earlier classes, allowing one new starting or ending permutation.",
+  "discovery_info": "Found by a pooled recombination of the 64 earlier classes, allowing one new starting or ending permutation. The date is that of Bryce Henson's copy. The Superpermutation Almanac credits A1hana, who submitted an equivalent word, received 2026-12-23. Superpermutation Almanac entry: https://superpermutations.com/w/W-0400",
   "source": "brycehenson/superpermutations, reference_data/endpoints/n7_5905_006.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {
     "oeis": null,
-    "superpermutations.com": null
+    "superpermutations.com": "W-0400"
   },
   "repeated_permutations": 0,
   "egan_kernel": null,

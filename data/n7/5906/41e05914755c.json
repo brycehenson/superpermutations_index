@@ -1,0 +1,17 @@
+{
+  "discovery_date": "2019-03-05",
+  "discovery_author": [
+    "Greg Egan"
+  ],
+  "discovery_info": "Found with Egan's PermutationChains program by completing the palindromic kernel 666646664466646666 with 2-cycles, imposing full twofold symmetry. One of 83 words from seven kernels. The date is when it was added to the repository.",
+  "source": "superpermutators/superperm, superpermutations/7/7_5906/7_5906_nsk666646664466646666_2SYMM_FS.txt, line 4",
+  "source_url": "https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906/7_5906_nsk666646664466646666_2SYMM_FS.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 0,
+  "egan_kernel": "666646664466646666",
+  "egan_kernel_note": "Palindromic kernel.",
+  "aliases": []
+}

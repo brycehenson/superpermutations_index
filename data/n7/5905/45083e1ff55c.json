@@ -3,12 +3,12 @@
   "discovery_author": [
     "Bryce Henson"
   ],
-  "discovery_info": "Found by a pooled recombination of the 72 earlier classes, allowing one new jump of cost three.",
+  "discovery_info": "Found by a pooled recombination of the 72 earlier classes, allowing one new jump of cost three. The date is that of Bryce Henson's copy. The Superpermutation Almanac credits A1hana, who submitted an equivalent word, received 2026-12-23. Superpermutation Almanac entry: https://superpermutations.com/w/W-0396",
   "source": "brycehenson/superpermutations, reference_data/junctions/n7_5905_020.txt",
   "source_url": "https://github.com/brycehenson/superpermutations",
   "other_database_ids": {
     "oeis": null,
-    "superpermutations.com": null
+    "superpermutations.com": "W-0396"
   },
   "repeated_permutations": 0,
   "egan_kernel": null,

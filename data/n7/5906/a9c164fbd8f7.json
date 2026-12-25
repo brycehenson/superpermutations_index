@@ -1,0 +1,19 @@
+{
+  "discovery_date": "2026-07-30",
+  "discovery_author": [
+    "abalint"
+  ],
+  "discovery_info": "Derived from published words by repeatedly swapping four 2-cycles for four others while keeping every jump of cost three. The date is that of the commit: https://github.com/superpermutators/superperm/commit/235a074",
+  "source": "superpermutators/superperm, superpermutations/7/7_5906_derived_ebd38bf2c1cd.txt",
+  "source_url": "https://github.com/superpermutators/superperm/blob/master/superpermutations/7/7_5906_derived_ebd38bf2c1cd.txt",
+  "other_database_ids": {
+    "oeis": null,
+    "superpermutations.com": null
+  },
+  "repeated_permutations": 1,
+  "egan_kernel": null,
+  "egan_kernel_note": "Not expressible as an Egan kernel: it repeats 1 permutation, but a kernel with 2-cycles visits each permutation once; it has 1 jump of cost 3 that moves the first 3 symbols to the end in the order 312, but the notation always means 321.",
+  "aliases": [
+    "7_5906_derived_ebd38bf2c1cd.txt"
+  ]
+}

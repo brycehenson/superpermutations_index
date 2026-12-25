@@ -9,7 +9,7 @@ permutation of those symbols as a contiguous substring.
 | 6 | 872 | 1 |
 | 6 | 873 | 1 |
 | 7 | 5,905 | 98 |
-| 7 | 5,906 | 21 |
+| 7 | 5,906 | 220 |
 | 7 | 5,907 | 1 |
 | 7 | 5,908 | 1 |
 | 7 | 5,912 | 1 |
@@ -134,8 +134,12 @@ where the aliases refer to paths under `reference_data/`. IDs, credits and dates
 for published words follow the [Superpermutation Almanac](https://superpermutations.com/)
 by Jay Pantone and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 and [Greg Egan's superpermutations page](https://www.gregegan.net/SCIENCE/Superpermutations/Superpermutations.html).
-Every word the Almanac listed for six and seven symbols on 2026-12-23 is included and
+Every word the Almanac listed for six and seven symbols on 2026-12-25 is included and
 links to its Almanac page.
+The 5,906 words include Greg Egan's 83 from 2019 and abalint's 134 from 2026, from
+[superpermutators/superperm](https://github.com/superpermutators/superperm/tree/master/superpermutations/7),
+a repository under AGPL-3.0. Three more are from
+[Tomaz Kristan's posts](https://groups.google.com/g/superpermutators/c/fE1bh4hkDYg) of July 2026.
 Listing a word here makes no claim that it was the first of its kind.
 
 ## Licence
